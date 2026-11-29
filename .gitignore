@@ -1,0 +1,5 @@
+node_modules/
+dist/
+.slint/
+*.log
+.DS_Store

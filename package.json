@@ -1,0 +1,32 @@
+{
+  "name": "studiospend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "types": "pnpm exec slint-compiler -f typescript ui/App.slint -o ui/App.slint.d.ts",
+    "dev": "node --import slint-ui/register src/main.ts",
+    "build": "node esbuild.config.mjs",
+    "start": "node dist/main.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "devEngines": {
+    "packageManager": {
+      "name": "pnpm",
+      "version": "12.23.0",
+      "onFail": "download"
+    }
+  },
+  "packageManager": "pnpm@12.23.0",
+  "type": "module",
+  "dependencies": {
+    "slint-ui": "^1.19.1"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2",
+    "slint-compiler": "^1.19.1",
+    "typescript": "^7.0.2"
+  }
+}
