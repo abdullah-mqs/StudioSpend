@@ -1,5 +1,0 @@
-{
-  "edition": "1.19",
-  "main": "App.slint",
-  "include-paths": [".", "components", "pages", "styles"]
-}

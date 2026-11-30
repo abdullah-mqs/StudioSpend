@@ -1,32 +1,59 @@
-# StudioSpend
+# Welcome to Your New Wails3 Project!
 
-Simple and offline expense tracker for all photo studios.
+Congratulations on generating your Wails3 application! This README will guide you through the next steps to get your project up and running.
 
-Add expenses, see reports and manage your studio easily. No internet needed.
+## Getting Started
 
-## Features
+1. Navigate to your project directory in the terminal.
 
-- Add, edit and delete expenses
-- Dashboard with monthly summary
-- Monthly reports
-- Print slips with studio name
-- 100% offline - SQLite database
+2. To run your application in development mode, use the following command:
 
-## Tech Used
+   ```
+   wails3 dev
+   ```
 
-- Slint 1.19 for UI
-- Node.js + TypeScript
-- SQLite for database
-- pnpm
+   This will start your application and enable hot-reloading for both frontend and backend changes.
 
-## How to Run
+3. To build your application for production, use:
 
-```bash
-pnpm install
-pnpm dev
-```
-## For dev Slint 
+   ```
+   wails3 build
+   ```
 
-```bash
-slint-viewer -p . --auto-reload ui/App.slint
-```
+   This will create a production-ready executable in the `build` directory.
+
+## Exploring Wails3 Features
+
+Now that you have your project set up, it's time to explore the features that Wails3 offers:
+
+1. **Check out the examples**: The best way to learn is by example. Visit the `examples` directory in the `v3/examples` directory to see various sample applications.
+
+2. **Run an example**: To run any of the examples, navigate to the example's directory and use:
+
+   ```
+   go run .
+   ```
+
+   Note: Some examples may be under development during the alpha phase.
+
+3. **Explore the documentation**: Visit the [Wails3 documentation](https://v3.wails.io/) for in-depth guides and API references.
+
+4. **Join the community**: Have questions or want to share your progress? Join the [Wails Discord](https://discord.gg/JDdSxwjhGf) or visit the [Wails discussions on GitHub](https://github.com/wailsapp/wails/discussions).
+
+## Project Structure
+
+Take a moment to familiarize yourself with your project structure:
+
+- `frontend/`: Contains your frontend code (HTML, CSS, JavaScript/TypeScript)
+- `main.go`: The entry point of your Go backend
+- `app.go`: Define your application structure and methods here
+- `wails.json`: Configuration file for your Wails project
+
+## Next Steps
+
+1. Modify the frontend in the `frontend/` directory to create your desired UI.
+2. Add backend functionality in `main.go`.
+3. Use `wails3 dev` to see your changes in real-time.
+4. When ready, build your application with `wails3 build`.
+
+Happy coding with Wails3! If you encounter any issues or have questions, don't hesitate to consult the documentation or reach out to the Wails community.
