@@ -24,3 +24,9 @@ Add expenses, see reports and manage your studio easily. No internet needed.
 ```bash
 pnpm install
 pnpm dev
+```
+## For dev Slint 
+
+```bash
+slint-viewer -p . --auto-reload ui/App.slint
+```
