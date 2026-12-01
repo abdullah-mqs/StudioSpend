@@ -40,7 +40,7 @@ export default function ExpensesFilters() {
           />
           <button
             // 3. Button ko border aur hover effect diya
-            class="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface border border-border text-text-muted transition-all hover:text-primary hover:border-primary/50"
+            class="cursor-pointer flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-surface border border-border text-text-muted transition-all hover:text-primary hover:border-primary/50"
             title="Refresh"
           >
             <RefreshCw size={18} />
@@ -66,9 +66,9 @@ export default function ExpensesFilters() {
                 class={
                   active()
                     // 5. Active pill mein shadow add ki aur text-sm fix kiya
-                    ? "shrink-0 rounded-xl bg-primary px-4 py-2 font-display text-sm font-bold text-neutral shadow-[0_0_16px_rgba(0,229,153,0.25)] transition-all"
+                    ? "cursor-pointer shrink-0 rounded-xl bg-primary px-4 py-2 font-display text-sm font-bold text-neutral shadow-[0_0_16px_rgba(0,229,153,0.25)] transition-all"
                     // 6. Inactive pill mein border add kiya aur text-sm fix kiya
-                    : "shrink-0 rounded-xl bg-surface border border-border px-4 py-2 font-display text-sm font-medium text-text-muted transition-all hover:bg-surface-2 hover:text-text"
+                    : "cursor-pointer shrink-0 rounded-xl bg-surface border border-border px-4 py-2 font-display text-sm font-medium text-text-muted transition-all hover:bg-surface-2 hover:text-text"
                 }
               >
                 {c} <span class={active() ? "opacity-80" : "opacity-60"}>({count()})</span>

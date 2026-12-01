@@ -8,6 +8,12 @@ import Settings from "./pages/Settings"
 import Backup from "./pages/Backup"
 import { activePage } from "./store/navigation"
 
+// Imports mein add karein:
+import AddExpenseModal from "./modals/AddExpenseModal"
+import EditExpenseModal from "./modals/EditExpenseModal"
+import DeleteConfirmModal from "./modals/DeleteConfirmModal"
+
+
 export default function App() {
   return (
     <div class="flex h-screen w-screen overflow-hidden bg-background text-text">
@@ -15,6 +21,11 @@ export default function App() {
 
       <div class="flex flex-col flex-1 h-full overflow-hidden">
         <Header />
+
+        <AddExpenseModal />
+        <EditExpenseModal />
+        <DeleteConfirmModal />
+
 
         <main class="flex-1 overflow-y-auto p-6">
           <Switch>

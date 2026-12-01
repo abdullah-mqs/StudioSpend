@@ -1,6 +1,7 @@
 import { For } from "solid-js"
 import { Pencil, Trash2 } from "@lucide/solid"
 import { filteredExpenses } from "../../store/expenses"
+import { setExpenseToEdit, setIsEditModalOpen, setExpenseToDelete, setIsDeleteModalOpen } from "../../store/modals"
 
 export default function ExpensesTable() {
   return (
@@ -64,10 +65,18 @@ export default function ExpensesTable() {
                   {/* Actions */}
                   <td class="whitespace-nowrap px-4 py-3.5 text-center">
                     <div class="flex items-center justify-center gap-1 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <button class="flex h-8 w-8 items-center justify-center rounded-lg bg-surface hover:bg-surface-2 text-text-muted hover:text-primary transition-all">
+                      <button class="cursor-pointer flex h-8 w-8 items-center justify-center rounded-lg bg-surface hover:bg-surface-2 text-text-muted hover:text-primary transition-all"
+                        onClick={() => {
+                          setExpenseToEdit(e);
+                          setIsEditModalOpen(true);
+                        }}>
                         <Pencil size={15} />
                       </button>
-                      <button class="flex h-8 w-8 items-center justify-center rounded-lg bg-surface hover:bg-danger-bg text-text-muted hover:text-danger transition-all">
+                      <button class="cursor-pointer flex h-8 w-8 items-center justify-center rounded-lg bg-surface hover:bg-danger-bg text-text-muted hover:text-danger transition-all"
+                        onClick={() => {
+                          setExpenseToDelete(e);
+                          setIsDeleteModalOpen(true);
+                        }}>
                         <Trash2 size={15} />
                       </button>
                     </div>

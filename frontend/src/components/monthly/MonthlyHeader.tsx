@@ -47,13 +47,13 @@ export default function MonthlyHeader() {
         </div>
 
         {/* Print Button */}
-        <button class="flex h-11 items-center gap-2 rounded-xl bg-surface-2 border border-border px-4 font-display text-sm font-medium text-text transition-all hover:bg-border">
+        <button class=" cursor-pointer flex h-11 items-center gap-2 rounded-xl bg-surface-2 border border-border px-4 font-display text-sm font-medium text-text transition-all hover:bg-border">
           <Printer size={18} class="text-text-muted" />
           Print
         </button>
 
         {/* Primary Export Button */}
-        <button class="flex h-11 items-center gap-2 rounded-xl bg-primary px-5 font-display text-sm font-bold text-neutral shadow-[0_0_24px_rgba(0,229,153,0.35)] transition-all hover:-translate-y-0.5 hover:shadow-[0_0_32px_rgba(0,229,153,0.5)]">
+        <button class="cursor-pointer flex h-11 items-center gap-2 rounded-xl bg-primary px-5 font-display text-sm font-bold text-neutral shadow-[0_0_24px_rgba(0,229,153,0.35)] transition-all hover:-translate-y-0.5 hover:shadow-[0_0_32px_rgba(0,229,153,0.5)]">
           <Download size={18} />
           Export PDF
         </button>

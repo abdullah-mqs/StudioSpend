@@ -1,6 +1,5 @@
 import { Download, Plus } from "@lucide/solid"
-import { setShowQuickAdd } from "../../store/expenses"
-
+import { setIsAddModalOpen } from "../../store/modals"
 export default function ExpensesHeader() {
   return (
     // 1. 'py-6' hata diya kyunke Expenses.tsx mein humne 'gap-4' lagaya hai. Ab double space nahi banega.
@@ -24,14 +23,16 @@ export default function ExpensesHeader() {
 
       <div class="flex shrink-0 items-center gap-3">
         {/* 5. Export Button: text-sm fix kiya */}
-        <button class="flex items-center gap-2 rounded-xl bg-surface-2 px-4 py-2.5 font-display text-sm font-semibold text-text transition-all hover:bg-border">
+        <button class="cursor-pointer flex items-center gap-2 rounded-xl bg-surface-2 px-4 py-2.5 font-display text-sm font-semibold text-text transition-all hover:bg-border">
           <Download size={18} /> Export CSV
         </button>
 
         {/* 6. Add Button: onClick waisa hi hai, bas design polish kiya aur extra '+' text hata diya */}
-        <button
-          onClick={() => setShowQuickAdd(true)}
-          class="flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 font-display text-sm font-bold text-neutral shadow-[0_0_24px_rgba(0,229,153,0.35)] transition-all hover:-translate-y-0.5 hover:shadow-[0_0_32px_rgba(0,229,153,0.5)]"
+        <button class=" cursor-pointer flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 font-display text-sm font-bold text-neutral shadow-[0_0_24px_rgba(0,229,153,0.35)] transition-all hover:-translate-y-0.5 hover:shadow-[0_0_32px_rgba(0,229,153,0.5)]"
+
+          onClick={() => {
+            setIsAddModalOpen(true);
+          }}
         >
           <Plus size={20} /> Add New Expense
         </button>

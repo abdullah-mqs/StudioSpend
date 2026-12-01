@@ -1,10 +1,9 @@
 import { createSignal } from "solid-js"
-import { SlidersHorizontal, HardDrive, Camera, Volume2 } from "@lucide/solid"
+import { SlidersHorizontal, HardDrive, Volume2 } from "@lucide/solid"
 
 export default function StudioPreferences() {
   // Toggles ki state
   const [autoBackup, setAutoBackup] = createSignal(true)
-  const [gearTracking, setGearTracking] = createSignal(true)
   const [soundAlert, setSoundAlert] = createSignal(false)
 
   return (
@@ -44,28 +43,6 @@ export default function StudioPreferences() {
               }`}
           >
             <span class={`inline-block h-4 w-4 transform rounded-full shadow ring-0 transition duration-200 ease-in-out ${autoBackup() ? "translate-x-6 bg-neutral" : "translate-x-1 bg-text-muted"
-              }`} />
-          </button>
-        </div>
-
-        {/* Toggle 2: Gear Tracking */}
-        <div class="flex items-center justify-between gap-4">
-          <div class="flex items-start gap-3">
-            <div class="mt-0.5 text-text-muted"><Camera size={18} /></div>
-            <div class="flex flex-col">
-              <span class="font-display text-sm font-semibold text-text">Camera Gear Depreciation Tracking</span>
-              <span class="font-body text-xs text-text-muted mt-0.5 max-w-70">
-                Flag lenses and camera body equipment purchases for monthly amortized calculation.
-              </span>
-            </div>
-          </div>
-
-          <button
-            onClick={() => setGearTracking(!gearTracking())}
-            class={`relative inline-flex h-6 w-11 shrink-0 cursor-pointer items-center rounded-full transition-colors duration-200 ease-in-out focus:outline-none ${gearTracking() ? "bg-primary" : "bg-surface-2 border border-border"
-              }`}
-          >
-            <span class={`inline-block h-4 w-4 transform rounded-full shadow ring-0 transition duration-200 ease-in-out ${gearTracking() ? "translate-x-6 bg-neutral" : "translate-x-1 bg-text-muted"
               }`} />
           </button>
         </div>

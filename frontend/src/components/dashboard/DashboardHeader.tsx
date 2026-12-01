@@ -1,4 +1,4 @@
-import { Download, Plus } from "@lucide/solid"
+import { Plus } from "@lucide/solid"
 
 export default function DashboardHeader() {
   return (
@@ -15,14 +15,9 @@ export default function DashboardHeader() {
       </div>
 
       <div class="flex items-center gap-3">
-        {/* 3. Export Button: text-sm fix kiya */}
-        <button class="inline-flex items-center gap-2 rounded-xl bg-surface-2 px-4 py-2.5 font-display text-sm font-medium text-text transition-all hover:bg-border">
-          <Download size={18} />
-          Export
-        </button>
 
         {/* 4. Add Expense Button: text-sm aur hover effect fix kiya */}
-        <button class="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 font-display text-sm font-bold text-neutral shadow-[0_0_24px_rgba(0,229,153,0.35)] transition-all hover:-translate-y-0.5 hover:shadow-[0_0_32px_rgba(0,229,153,0.5)]">
+        <button class="inline-flex items-center gap-2 rounded-xl bg-primary px-5 py-2.5 font-display text-sm font-bold text-neutral shadow-[0_0_24px_rgba(0,229,153,0.35)] transition-all hover:-translate-y-0.5 hover:shadow-[0_0_32px_rgba(0,229,153,0.5)] cursor-pointer">
           <Plus size={20} />
           Add Expense
         </button>

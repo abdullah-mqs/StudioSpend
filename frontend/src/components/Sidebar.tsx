@@ -49,8 +49,8 @@ export default function Sidebar() {
                   onClick={() => setActivePage(item.id)}
                   class={
                     active()
-                      ? "flex items-center gap-3.5 rounded-xl bg-primary px-4 py-3 font-display text-sm font-bold text-neutral shadow-[0_0_24px_rgba(0,229,153,0.25)] transition-all"
-                      : "flex items-center gap-3.5 rounded-xl px-4 py-3 font-body text-sm text-text-muted transition-all hover:bg-surface-2 hover:text-text"
+                      ? "flex items-center gap-3.5 rounded-xl bg-primary px-4 py-3 font-display text-sm font-bold text-neutral shadow-[0_0_24px_rgba(0,229,153,0.25)] transition-all cursor-pointer"
+                      : "flex items-center gap-3.5 rounded-xl px-4 py-3 font-body text-sm text-text-muted transition-all hover:bg-surface-2 hover:text-text cursor-pointer"
                   }
                 >
                   <item.icon size={20} />

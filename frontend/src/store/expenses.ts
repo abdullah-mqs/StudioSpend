@@ -32,7 +32,6 @@ export const weeklyData = [
 // --- Expenses page ka state ---
 export const [search, setSearch] = createSignal("")
 export const [activeCategory, setActiveCategory] = createSignal("All")
-export const [showQuickAdd, setShowQuickAdd] = createSignal(false)
 
 export const categories = ["All", "Print Media", "Album Making", "Rent", "Bijli / Power", "Staff", "Refreshments"]
 
@@ -73,5 +72,17 @@ export function addExpense(title: string, category: string, payment: string, amo
 
   setExpenses((prevExpenses) => [...prevExpenses, newExpense]);
 
-  setShowQuickAdd(false);
+}
+
+export function updateExpense(updatedExpense: Expense) {
+  setExpenses((prevExpenses) =>
+    prevExpenses.map((e) => e.id === updatedExpense.id ? updatedExpense : e)
+  )
+}
+
+
+export function deleteExpense(id: number) {
+  setExpenses((prevExpenses) =>
+    prevExpenses.filter((e) => e.id !== id)
+  )
 }

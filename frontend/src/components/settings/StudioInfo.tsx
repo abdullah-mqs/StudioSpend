@@ -96,7 +96,7 @@ export default function StudioInfo() {
 
       {/* Footer Action */}
       <div class="mt-6 flex justify-end border-t border-border pt-4">
-        <button class="flex items-center gap-2 rounded-xl bg-primary px-6 py-2.5 font-display text-sm font-bold text-neutral shadow-[0_0_24px_rgba(0,229,153,0.25)] transition-all hover:-translate-y-0.5 hover:shadow-[0_0_32px_rgba(0,229,153,0.4)]">
+        <button class="cursor-pointer flex items-center gap-2 rounded-xl bg-primary px-6 py-2.5 font-display text-sm font-bold text-neutral shadow-[0_0_24px_rgba(0,229,153,0.25)] transition-all hover:-translate-y-0.5 hover:shadow-[0_0_32px_rgba(0,229,153,0.4)]">
           <Save size={18} />
           Save Changes
         </button>

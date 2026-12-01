@@ -61,7 +61,7 @@ export default function MonthlySummary() {
       {/* 2. Fixed Footer Section */}
       {/* 'shrink-0' aur 'mt-auto' lagaya taake yeh hamesha neeche rahe aur scroll na ho */}
       <div class="shrink-0 pt-4 border-t border-border mt-4">
-        <button class="flex w-full items-center justify-center gap-2 rounded-xl bg-surface-2 border border-border py-3 font-display text-sm font-semibold text-text transition-all hover:bg-border hover:text-primary">
+        <button class="cursor-pointer flex w-full items-center justify-center gap-2 rounded-xl bg-surface-2 border border-border py-3 font-display text-sm font-semibold text-text transition-all hover:bg-border hover:text-primary">
           <Printer size={18} />
           Print Detailed Slip
         </button>
