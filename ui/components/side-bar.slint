@@ -1,0 +1,223 @@
+import { AppTheme } from "../style/theme.slint";
+import { CameraIcon } from "../icons/camera-icon.slint";
+import { DatabaseIcon } from "../icons/database-icon.slint";
+import { DashboardIcon } from "../icons/dashboard-icon.slint";
+import { SalesTagIcon } from "../icons/sales-cart-icon.slint";
+import { ExpenseIcon } from "../icons/expense-icon.slint";
+import { ReportIcon } from "../icons/report_icon.slint";
+import { SettingsIcon } from "../icons/settings_icon.slint";
+import { DbStatusCard } from "db-status-card.slint";
+
+export struct SidbarState { page: string, is_select: bool }
+
+export component SideBar inherits Rectangle {
+    in-out property <float> zoom: 1.0;
+
+    in-out property <[SidbarState]> sidbar-state: [
+        { page: "Dashboard", is_select: true },
+        { page: "Sales", is_select: false },
+        { page: "Expenses", is_select: false },
+        { page: "Reports", is_select: false },
+        { page: "Backup", is_select: false },
+        { page: "Settings", is_select: false }
+    ];
+
+    in-out property <SidbarState> current-page: { page: "Dashboard", is_select: true };
+
+    callback page-changed(string);
+
+    HorizontalLayout {
+        Rectangle {
+            width: 240px * root.zoom;
+            background: AppTheme.surface-container-low;
+
+            VerticalLayout {
+                padding: 20px * root.zoom;
+
+                // ── Logo + Studio name ──
+                HorizontalLayout {
+                    padding: 5px * root.zoom;
+
+                    VerticalLayout {
+                        Rectangle {
+                            width: 40px * root.zoom;
+                            height: 40px * root.zoom;
+                            background: AppTheme.primary;
+                            border-radius: 10px * root.zoom;
+
+                            CameraIcon {
+                                width: 28px * root.zoom;
+                                height: 28px * root.zoom;
+                                icon-color: AppTheme.on-primary;
+                                icon-ring: AppTheme.primary;
+                            }
+                        }
+                    }
+
+                    VerticalLayout {
+                        alignment: center;
+                        padding-left: 10px * root.zoom;
+
+                        Text {
+                            text: "StudioSpend";
+                            color: AppTheme.text-primary;
+                            font-size: 16px * root.zoom;
+                        }
+
+                        Text {
+                            text: "Noor Photo Studio";
+                            color: AppTheme.text-secondary;
+                            font-size: 12px * root.zoom;
+                        }
+                    }
+                }
+
+                // ── Nav Items ──
+                VerticalLayout {
+                    padding-top: 16px * root.zoom;
+                    spacing: 4px * root.zoom;
+
+                    VerticalLayout {
+                        for bar[i] in root.sidbar-state: Rectangle {
+                            height: 36px * root.zoom;
+                            border-radius: 8px * root.zoom;
+
+                            background: bar.page == root.current-page.page
+                                ? AppTheme.primary
+                                : (item-touch.has-hover
+                                ? AppTheme.surface-container-high
+                                : transparent);
+
+                            animate background {
+                                duration: 100ms;
+                                easing: ease-out;
+                            }
+
+                            HorizontalLayout {
+                                padding-left: 12px * root.zoom;
+                                alignment: start;
+
+                                VerticalLayout {
+                                    alignment: center;
+
+                                    if bar.page == "Dashboard": DashboardIcon {
+                                        width: 24px * root.zoom;
+                                        height: 24px * root.zoom;
+                                        icon-color: bar.page == root.current-page.page
+                                            ? AppTheme.on-primary
+                                            : AppTheme.text-secondary;
+                                        animate icon-color {
+                                            duration: 100ms;
+                                            easing: ease-out;
+                                        }
+                                    }
+
+                                    if bar.page == "Sales": SalesTagIcon {
+                                        width: 24px * root.zoom;
+                                        height: 24px * root.zoom;
+                                        icon-color: bar.page == root.current-page.page
+                                            ? AppTheme.on-primary
+                                            : AppTheme.text-secondary;
+                                        animate icon-color {
+                                            duration: 100ms;
+                                            easing: ease-out;
+                                        }
+                                    }
+
+                                    if bar.page == "Expenses": ExpenseIcon {
+                                        width: 24px * root.zoom;
+                                        height: 24px * root.zoom;
+                                        icon-color: bar.page == root.current-page.page
+                                            ? AppTheme.on-primary
+                                            : AppTheme.text-secondary;
+                                        animate icon-color {
+                                            duration: 100ms;
+                                            easing: ease-out;
+                                        }
+                                    }
+
+                                    if bar.page == "Reports": ReportIcon {
+                                        width: 24px * root.zoom;
+                                        height: 24px * root.zoom;
+                                        icon-color: bar.page == root.current-page.page
+                                            ? AppTheme.on-primary
+                                            : AppTheme.text-secondary;
+                                        animate icon-color {
+                                            duration: 100ms;
+                                            easing: ease-out;
+                                        }
+                                    }
+
+                                    if bar.page == "Backup": DatabaseIcon {
+                                        width: 24px * root.zoom;
+                                        height: 24px * root.zoom;
+                                        icon-color: bar.page == root.current-page.page
+                                            ? AppTheme.on-primary
+                                            : AppTheme.text-secondary;
+                                        animate icon-color {
+                                            duration: 100ms;
+                                            easing: ease-out;
+                                        }
+                                    }
+
+                                    if bar.page == "Settings": SettingsIcon {
+                                        width: 24px * root.zoom;
+                                        height: 24px * root.zoom;
+                                        icon-color: bar.page == root.current-page.page
+                                            ? AppTheme.on-primary
+                                            : AppTheme.text-secondary;
+                                        animate icon-color {
+                                            duration: 100ms;
+                                            easing: ease-out;
+                                        }
+                                    }
+                                }
+
+                                VerticalLayout {
+                                    alignment: center;
+                                    padding-left: 10px * root.zoom;
+
+                                    Text {
+                                        text: bar.page;
+                                        vertical-alignment: center;
+                                        font-size: 14px * root.zoom;
+                                        font-weight: bar.page == root.current-page.page ? 600 : 400;
+                                        color: bar.page == root.current-page.page
+                                            ? AppTheme.on-primary
+                                            : AppTheme.text-secondary;
+
+                                        animate color {
+                                            duration: 100ms;
+                                            easing: ease-out;
+                                        }
+                                    }
+                                }
+                            }
+
+                            item-touch := TouchArea {
+                                clicked => {
+                                    root.current-page.page = bar.page;
+                                    root.page-changed(bar.page);
+                                }
+                            }
+                        }
+                    }
+
+                    VerticalLayout {
+                        alignment: end;
+
+                        DbStatusCard {
+                            width: parent.width;
+                            zoom: root.zoom;
+                        }
+                    }
+                }
+            }
+        }
+
+        Rectangle {
+            width: 1px * root.zoom;
+            background: AppTheme.surface-bright;
+        }
+    }
+}

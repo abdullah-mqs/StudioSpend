@@ -1,0 +1,107 @@
+import { Button } from "std-widgets.slint";
+import { AppTheme } from "style/theme.slint";
+import { WelcomePage } from "pages/welcome-page.slint";
+import { SideBar, SidbarState } from "components/side-bar.slint";
+import { DashboardPage } from "pages/dashboard-page.slint";
+import { SalesPage } from "pages/sales-page.slint";
+import { ExpensesPage } from "pages/expenses-page.slint";
+import { ReportsPage } from "pages/reports-page.slint";
+import { BackupPage } from "pages/backup-page.slint";
+import { SettingsPage } from "pages/settings-page.slint";
+
+export component App inherits Window {
+    in property <length> w: 480px;
+    in property <length> h: 300px;
+    in-out property <bool> setup: false;
+    maximized: true;
+    preferred-width: root.w;
+    preferred-height: root.h;
+    background: AppTheme.background;
+    title: "Studio Spend";
+    in-out property <float> zoom: 1.0;
+
+    in-out property <SidbarState> active-page: { page: "Dashboard", is_select: true };
+
+    fs := FocusScope {
+
+        if setup: WelcomePage {
+            zoom <=> root.zoom;
+        }
+
+        if !setup: HorizontalLayout {
+
+            SideBar {
+                zoom <=> root.zoom;
+                current-page <=> root.active-page;
+
+                page-changed(page) => {
+                    root.active-page.page = page;
+                }
+            }
+
+            VerticalLayout {
+
+                padding-left: 20px;
+                padding-right: 20px;
+
+                Rectangle {
+                    if root.active-page.page == "Dashboard": DashboardPage {
+                        zoom <=> root.zoom;
+                    }
+                    if root.active-page.page == "Sales": SalesPage {
+                        zoom <=> root.zoom;
+                    }
+                    if root.active-page.page == "Expenses": ExpensesPage {
+                        zoom <=> root.zoom;
+                    }
+                    if root.active-page.page == "Reports": ReportsPage {
+                        zoom <=> root.zoom;
+                    }
+                    if root.active-page.page == "Backup": BackupPage {
+                        zoom <=> root.zoom;
+                    }
+                    if root.active-page.page == "Settings": SettingsPage {
+                        zoom <=> root.zoom;
+                    }
+                }
+            }
+        }
+
+        key-pressed(event) => {
+            // Up / Down — Page badlo!
+            if event.text == Key.UpArrow {
+                if root.active-page.page == "Sales" {
+                    root.active-page.page = "Dashboard";
+                } else if root.active-page.page == "Expenses" {
+                    root.active-page.page = "Sales";
+                } else if root.active-page.page == "Reports" {
+                    root.active-page.page = "Expenses";
+                } else if root.active-page.page == "Backup" {
+                    root.active-page.page = "Reports";
+                } else if root.active-page.page == "Settings" {
+                    root.active-page.page = "Backup";
+                }
+                accept
+            } else if event.text == Key.DownArrow {
+                if root.active-page.page == "Dashboard" {
+                    root.active-page.page = "Sales";
+                } else if root.active-page.page == "Sales" {
+                    root.active-page.page = "Expenses";
+                } else if root.active-page.page == "Expenses" {
+                    root.active-page.page = "Reports";
+                } else if root.active-page.page == "Reports" {
+                    root.active-page.page = "Backup";
+                } else if root.active-page.page == "Backup" {
+                    root.active-page.page = "Settings";
+                }
+                accept
+            } else {
+                reject
+            }
+        }
+    }
+
+    init => {
+        fs.focus();
+    }
+}

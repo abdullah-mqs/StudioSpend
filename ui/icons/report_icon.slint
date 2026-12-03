@@ -1,0 +1,18 @@
+export component ReportIcon inherits Rectangle {
+    width: 64px;
+    height: 64px;
+    background: transparent;
+
+    in-out property <color> icon-color: #9ca3af;
+
+    Path {
+        width: parent.width;
+        height: parent.height;
+        viewbox-width: 24;
+        viewbox-height: 24;
+        fill: root.icon-color;
+
+        // 1. Left bar (medium), 2. Middle bar (tallest), 3. Right bar (shortest)
+        commands: "M 4 11 H 8 V 20 H 4 Z M 10 5 H 14 V 20 H 10 Z M 16 14 H 20 V 20 H 16 Z";
+    }
+}

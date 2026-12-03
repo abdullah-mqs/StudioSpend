@@ -1,0 +1,129 @@
+import { AppTheme } from "../style/theme.slint";
+
+export component FunDropdown inherits Rectangle {
+    in-out property <float> zoom: 1.0;
+
+    in property <[string]> options: [];
+    in property <[string]> icons: [];
+    in-out property <int> selected-index: 0;
+    property <length> item-height: 36px * root.zoom;
+
+    callback selected(string);
+
+    height: 38px * root.zoom;
+
+    // ---------- Header (hamesha dikhta hai) ----------
+    header := Rectangle {
+        width: parent.width;
+        height: 38px * root.zoom;
+        border-radius: 8px * root.zoom;
+        border-width: 1px * root.zoom;
+        border-color: AppTheme.input-border;
+        background: AppTheme.input-bg;
+
+        HorizontalLayout {
+            padding-left: 12px * root.zoom;
+            padding-right: 12px * root.zoom;
+            spacing: 8px * root.zoom;
+            alignment: space-between;
+
+            HorizontalLayout {
+                spacing: 8px * root.zoom;
+                alignment: start;
+
+                Text {
+                    vertical-alignment: center;
+                    text: root.icons.length > root.selected-index ? root.icons[root.selected-index] : "";
+                    font-size: 15px * root.zoom;
+                }
+
+                Text {
+                    vertical-alignment: center;
+                    text: root.options.length > 0 ? root.options[root.selected-index] : "";
+                    font-size: 14px * root.zoom;
+                    color: AppTheme.text-primary;
+                }
+            }
+
+            Text {
+                vertical-alignment: center;
+                text: "▼";
+                font-size: 11px * root.zoom;
+                color: AppTheme.text-secondary;
+            }
+        }
+
+        header-touch := TouchArea {
+            clicked => {
+                popup.show();
+            }
+        }
+    }
+
+    // ---------- Popup (sab ke upar khulta hai) ----------
+    popup := PopupWindow {
+        x: 0px;
+        y: 42px * root.zoom;
+        width: root.width;
+        height: root.options.length * root.item-height + 8px * root.zoom;
+        close-on-click: true;
+
+        Rectangle {
+            background: AppTheme.background2;
+            border-radius: 8px * root.zoom;
+            border-width: 1px * root.zoom;
+            border-color: AppTheme.input-border;
+            clip: true;
+
+            VerticalLayout {
+                padding: 4px * root.zoom;
+
+                for option[i] in root.options: Rectangle {
+                    height: root.item-height;
+                    border-radius: 6px * root.zoom;
+                    background: i == root.selected-index
+                        ? AppTheme.primary.transparentize(0.8)
+                        : (item-touch.has-hover ? AppTheme.input-bg : transparent);
+
+                    HorizontalLayout {
+                        padding-left: 10px * root.zoom;
+                        padding-right: 12px * root.zoom;
+                        spacing: 8px * root.zoom;
+                        alignment: start;
+
+                        Text {
+                            vertical-alignment: center;
+                            text: root.icons.length > i ? root.icons[i] : "";
+                            font-size: 15px * root.zoom;
+                        }
+
+                        Text {
+                            vertical-alignment: center;
+                            text: option;
+                            font-size: 14px * root.zoom;
+                            font-weight: i == root.selected-index ? 600 : 400;
+                            color: i == root.selected-index ? AppTheme.primary : AppTheme.text-primary;
+                        }
+
+                        Rectangle { }
+
+                        Text {
+                            vertical-alignment: center;
+                            text: i == root.selected-index ? "✓" : "";
+                            font-size: 13px * root.zoom;
+                            color: AppTheme.primary;
+                        }
+                    }
+
+                    item-touch := TouchArea {
+                        clicked => {
+                            root.selected-index = i;
+                            popup.close();
+                            root.selected(option);
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

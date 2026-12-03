@@ -1,0 +1,18 @@
+export component DashboardIcon inherits Rectangle {
+    width: 64px;
+    height: 64px;
+    background: transparent;
+
+    in-out property <color> icon-color: white;
+
+    Path {
+        width: parent.width;
+        height: parent.height;
+        viewbox-width: 24;
+        viewbox-height: 24;
+        fill: root.icon-color;
+
+        // 1. Top-left (tall), 2. Bottom-left (short), 3. Top-right (short), 4. Bottom-right (tall)
+        commands: "M 3 3 H 11 V 13 H 3 Z M 3 15 H 11 V 21 H 3 Z M 13 3 H 21 V 9 H 13 Z M 13 11 H 21 V 21 H 13 Z";
+    }
+}

@@ -1,0 +1,120 @@
+import { AppTheme } from "../../style/theme.slint";
+import { DateIcon } from "../../icons/date_icon.slint";
+import { TimeIcon } from "../../icons/time_icon.slint";
+
+export component DashboardHeader inherits Rectangle {
+    in-out property <float> zoom: 1.0;
+
+    height: 70px * root.zoom;
+
+    HorizontalLayout {
+        VerticalLayout {
+            alignment: center;
+
+            VerticalLayout {
+                Text {
+                    text: "Dashboard";
+                    font-size: 24px * root.zoom;
+                    color: AppTheme.text-primary;
+                }
+            }
+
+            VerticalLayout {
+                Text {
+                    text: "Today's summary for Noor Photo Studio ";
+                    font-size: 12px * root.zoom;
+                    color: AppTheme.text-secondary;
+                }
+            }
+        }
+
+        HorizontalLayout {
+            alignment: end;
+
+            VerticalLayout {
+                alignment: center;
+
+                Rectangle {
+                    height: 38px * root.zoom;
+                    // ── COLORS FIXED HERE ──
+                    background: AppTheme.surface-container-high;
+                    border-radius: 10px * root.zoom;
+                    border-width: 1px * root.zoom;
+                    border-color: AppTheme.outline-variant;
+
+                    HorizontalLayout {
+                        padding-left: 10px * root.zoom;
+                        padding-right: 10px * root.zoom;
+
+                        HorizontalLayout {
+                            padding-right: 5px * root.zoom;
+
+                            VerticalLayout {
+                                alignment: center;
+
+                                DateIcon {
+                                    width: 24px * root.zoom;
+                                    height: 24px * root.zoom;
+                                    icon-color: AppTheme.text-secondary;
+                                }
+                            }
+                        }
+
+                        VerticalLayout {
+                            alignment: center;
+
+                            Text {
+                                text: "Wed, 02 Dec 2026";
+                                font-size: 14px * root.zoom;
+                                color: AppTheme.text-primary;
+                            }
+                        }
+                    }
+                }
+            }
+
+            VerticalLayout {
+                padding-left: 20px * root.zoom;
+                alignment: center;
+
+                Rectangle {
+                    height: 38px * root.zoom;
+                    // ── COLORS FIXED HERE ──
+                    background: AppTheme.surface-container-high;
+                    border-radius: 10px * root.zoom;
+                    border-width: 1px * root.zoom;
+                    border-color: AppTheme.outline-variant;
+
+                    HorizontalLayout {
+                        padding-left: 10px * root.zoom;
+                        padding-right: 10px * root.zoom;
+
+                        HorizontalLayout {
+                            padding-right: 5px * root.zoom;
+
+                            VerticalLayout {
+                                alignment: center;
+
+                                TimeIcon {
+                                    width: 24px * root.zoom;
+                                    height: 24px * root.zoom;
+                                    icon-color: AppTheme.text-secondary;
+                                }
+                            }
+                        }
+
+                        VerticalLayout {
+                            alignment: center;
+
+                            Text {
+                                text: "• 10:24 AM";
+                                font-size: 14px * root.zoom;
+                                color: AppTheme.text-primary;
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

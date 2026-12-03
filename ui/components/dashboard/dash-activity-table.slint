@@ -1,0 +1,202 @@
+import { ListView } from "std-widgets.slint";
+import { AppTheme } from "../../style/theme.slint";
+
+export struct ActivityItem {
+    time: string,
+    tx-type: string,
+    description: string,
+    method: string,
+    amount: string,
+    is-positive: bool,
+}
+
+export component DashboardActivityTable inherits Rectangle {
+    in property <[ActivityItem]> items: [
+        {
+            time: "04:15 PM",
+            tx-type: "Sale",
+            description: "Passport Photos (Set of 8) — Urgent",
+            method: "Cash",
+            amount: "+ Rs 800",
+            is-positive: true,
+        },
+        {
+            time: "03:40 PM",
+            tx-type: "Expense",
+            description: "Epson L805 Cyan & Magenta Ink Bottles",
+            method: "Cash",
+            amount: "- Rs 2,200",
+            is-positive: false,
+        },
+    ];
+
+    callback row-clicked(int, ActivityItem);
+
+    vertical-stretch: 1;
+    horizontal-stretch: 1;
+    background: AppTheme.card;
+    border-radius: AppTheme.radius-md;
+    border-width: 1px;
+    border-color: AppTheme.card-border;
+    clip: true;
+
+    VerticalLayout {
+        Rectangle {
+            height: 42px;
+            background: AppTheme.surface-container-low;
+
+            HorizontalLayout {
+                padding-left: 16px;
+                padding-right: 16px;
+                spacing: 12px;
+
+                Text {
+                    text: "TIME";
+                    width: 95px;
+                    vertical-alignment: center;
+                    color: AppTheme.text-muted;
+                    font-family: AppTheme.font-display;
+                    font-size: 11px;
+                    font-weight: 700;
+                }
+
+                Text {
+                    text: "TYPE";
+                    width: 95px;
+                    vertical-alignment: center;
+                    color: AppTheme.text-muted;
+                    font-family: AppTheme.font-display;
+                    font-size: 11px;
+                    font-weight: 700;
+                }
+
+                Text {
+                    text: "DESCRIPTION";
+                    horizontal-stretch: 1;
+                    vertical-alignment: center;
+                    color: AppTheme.text-muted;
+                    font-family: AppTheme.font-display;
+                    font-size: 11px;
+                    font-weight: 700;
+                }
+
+                Text {
+                    text: "METHOD";
+                    width: 95px;
+                    vertical-alignment: center;
+                    color: AppTheme.text-muted;
+                    font-family: AppTheme.font-display;
+                    font-size: 11px;
+                    font-weight: 700;
+                }
+
+                Text {
+                    text: "AMOUNT";
+                    width: 115px;
+                    horizontal-alignment: right;
+                    vertical-alignment: center;
+                    color: AppTheme.text-muted;
+                    font-family: AppTheme.font-display;
+                    font-size: 11px;
+                    font-weight: 700;
+                }
+            }
+        }
+
+        Rectangle {
+            height: 1px;
+            background: AppTheme.outline-variant;
+        }
+
+        ListView {
+            vertical-stretch: 1;
+
+            for item[idx] in root.items: Rectangle {
+                height: 50px;
+                background: touch.has-hover ? AppTheme.surface-container-high : transparent;
+
+                touch := TouchArea {
+                    mouse-cursor: pointer;
+                    clicked => { root.row-clicked(idx, item); }
+                }
+
+                HorizontalLayout {
+                    padding-left: 16px;
+                    padding-right: 16px;
+                    spacing: 12px;
+
+                    Text {
+                        text: item.time;
+                        width: 95px;
+                        vertical-alignment: center;
+                        color: AppTheme.text-secondary;
+                        font-family: AppTheme.font-mono;
+                        font-size: 12px;
+                    }
+
+                    Rectangle {
+                        width: 95px;
+
+                        VerticalLayout {
+                            alignment: center;
+
+                            Rectangle {
+                                height: 24px;
+                                width: 76px;
+                                border-radius: AppTheme.radius-sm;
+                                background: item.is-positive ? AppTheme.success-container : AppTheme.error-container;
+
+                                Text {
+                                    text: item.tx-type;
+                                    color: item.is-positive ? AppTheme.on-success-container : AppTheme.on-error-container;
+                                    font-family: AppTheme.font-body;
+                                    font-size: 12px;
+                                    font-weight: 600;
+                                    horizontal-alignment: center;
+                                    vertical-alignment: center;
+                                }
+                            }
+                        }
+                    }
+
+                    Text {
+                        text: item.description;
+                        horizontal-stretch: 1;
+                        vertical-alignment: center;
+                        color: AppTheme.text-primary;
+                        font-family: AppTheme.font-body;
+                        font-size: 13px;
+                        overflow: elide;
+                    }
+
+                    Text {
+                        text: item.method;
+                        width: 95px;
+                        vertical-alignment: center;
+                        color: AppTheme.text-secondary;
+                        font-family: AppTheme.font-body;
+                        font-size: 13px;
+                    }
+
+                    Text {
+                        text: item.amount;
+                        width: 115px;
+                        horizontal-alignment: right;
+                        vertical-alignment: center;
+                        color: item.is-positive ? AppTheme.success : AppTheme.danger;
+                        font-family: AppTheme.font-mono;
+                        font-size: 13px;
+                        font-weight: 700;
+                    }
+                }
+
+                Rectangle {
+                    y: parent.height - 1px;
+                    height: 1px;
+                    background: AppTheme.outline-variant;
+                    opacity: 0.5;
+                }
+            }
+        }
+    }
+}
