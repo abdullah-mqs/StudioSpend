@@ -16,15 +16,6 @@ bin/
 # Slint generated TypeScript typings
 ui/**/*.slint.d.ts
 
-# Task runner
-.task/
-
-# Arch package artifacts (agar kabhi project ke andar build ho)
-*.pkg.tar.zst
-*.pkg.tar.xz
-pkg/
-src/
-
 # Environment files
 .env
 .env.*
