@@ -1,0 +1,27 @@
+{
+  "name": "studio-spend",
+  "private": true,
+  "version": "0.0.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build:dev": "tsc && vite build --minify false --mode development",
+    "build": "tsc && vite build --mode production",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@lucide/solid": "^1.87.0",
+    "@solidjs/router": "^2.0.1",
+    "@solidjs/web": "^2.0.3",
+    "@wailsio/runtime": "3.0.0",
+    "solid-js": "^2.0.4",
+    "sweetalert2": "^11.26.26"
+  },
+  "devDependencies": {
+    "@solidjs/vite-plugin": "^3.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "tailwindcss": "^4.3.5",
+    "typescript": "~7.0.2",
+    "vite": "^8.4.0"
+  }
+}

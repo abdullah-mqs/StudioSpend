@@ -1,0 +1,116 @@
+@import "tailwindcss";
+
+@theme {
+    /* ─── Colors ─── */
+    --color-primary: #3b82f6;
+    --color-on-primary: #061329;
+    --color-primary-container: #1d4ed8;
+    --color-on-primary-container: #eff6ff;
+
+    --color-secondary: #7dd3fc;
+    --color-on-secondary: #082f49;
+    --color-secondary-container: #0c4a6e;
+    --color-on-secondary-container: #e0f2fe;
+
+    --color-success: #22c55e;
+    --color-on-success: #052e16;
+    --color-success-container: #14532d;
+    --color-on-success-container: #dcfce7;
+
+    --color-warning: #f59e0b;
+    --color-on-warning: #451a03;
+
+    --color-error: #f87171;
+    --color-on-error: #450a0a;
+    --color-error-container: #7f1d1d;
+    --color-on-error-container: #fee2e2;
+
+    --color-background: #0e0e11;
+    --color-on-background: #e8eaf2;
+
+    --color-surface: #0e0e11;
+    --color-surface-dim: #09090b;
+    --color-surface-bright: #2c2c35;
+    --color-surface-lowest: #09090b;
+    --color-surface-low: #141418;
+    --color-surface-container: #18181d;
+    --color-surface-high: #222229;
+    --color-surface-highest: #2c2c35;
+
+    --color-on-surface: #e8eaf2;
+    --color-on-surface-variant: #a1a6b8;
+    --color-outline: #6e7385;
+    --color-outline-variant: #2c2c35;
+
+    --color-inverse-surface: #e8eaf2;
+    --color-inverse-on-surface: #18181d;
+    --color-scrim: #000000;
+
+    /* ─── Typography ─── */
+    --font-display: "Red Hat Display", sans-serif;
+    --font-sans: "Instrument Sans", sans-serif;
+    --font-mono: "Spline Sans Mono", monospace;
+
+    --text-display-lg: 36px;
+    --text-display-lg--line-height: 44px;
+    --text-display-lg--font-weight: 700;
+    --text-display-lg--letter-spacing: -0.5px;
+
+    --text-headline-lg: 24px;
+    --text-headline-lg--line-height: 32px;
+    --text-headline-lg--font-weight: 700;
+    --text-headline-lg--letter-spacing: -0.25px;
+
+    --text-headline-md: 20px;
+    --text-headline-md--line-height: 28px;
+    --text-headline-md--font-weight: 600;
+
+    --text-title-md: 16px;
+    --text-title-md--line-height: 24px;
+    --text-title-md--font-weight: 600;
+
+    --text-body-md: 14px;
+    --text-body-md--line-height: 20px;
+    --text-body-md--font-weight: 400;
+
+    --text-body-sm: 12px;
+    --text-body-sm--line-height: 16px;
+    --text-body-sm--font-weight: 400;
+
+    --text-label-lg: 14px;
+    --text-label-lg--line-height: 20px;
+    --text-label-lg--font-weight: 600;
+
+    --text-label-sm: 12px;
+    --text-label-sm--line-height: 16px;
+    --text-label-sm--font-weight: 500;
+    --text-label-sm--letter-spacing: 0.2px;
+
+    --text-mono-md: 14px;
+    --text-mono-md--line-height: 20px;
+    --text-mono-md--font-weight: 500;
+
+    --text-mono-sm: 12px;
+    --text-mono-sm--line-height: 16px;
+    --text-mono-sm--font-weight: 400;
+
+    /* ─── Dimensions (Custom Spacing) ─── */
+    --dimension-xs: 4px;
+    --dimension-sm: 8px;
+    --dimension-md: 16px;
+    --dimension-lg: 24px;
+    --dimension-xl: 32px;
+    --dimension-section: 40px;
+
+    /* ─── Rounded ─── */
+    --radius-sm: 4px;
+    --radius-DEFAULT: 8px;
+    --radius-md: 12px;
+    --radius-lg: 16px;
+    --radius-full: 9999px;
+
+    /* ─── Motion ─── */
+    --duration-state: 100ms;
+    --duration-enter: 200ms;
+    --duration-exit: 150ms;
+}

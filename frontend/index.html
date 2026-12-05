@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="src/global.css">
+    <title>Studio Spend</title>
+    <style>
+        #loader {
+            position: fixed;
+            inset: 0;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 20px;
+            background: #0e0e11;
+            z-index: 9999;
+            transition: opacity 300ms ease-out, visibility 300ms ease-out;
+        }
+
+        #loader.loader--hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .loader-mark {
+            position: relative;
+            width: 64px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .loader-hex {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            animation: loader-spin 3s linear infinite;
+        }
+
+        .loader-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #3b82f6;
+            box-shadow: 0 0 16px rgba(59, 130, 246, 0.6);
+            animation: loader-pulse 1.4s ease-in-out infinite;
+        }
+
+        .loader-text {
+            font-family: "Instrument Sans", system-ui, sans-serif;
+            font-size: 13px;
+            font-weight: 500;
+            letter-spacing: 0.08em;
+            color: #a1a6b8;
+            animation: loader-fade 1.2s ease-out both;
+        }
+
+        @keyframes loader-spin {
+            from {
+                transform: rotate(0deg);
+            }
+
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes loader-pulse {
+
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+
+            50% {
+                transform: scale(1.4);
+                opacity: 0.6;
+            }
+        }
+
+        @keyframes loader-fade {
+            from {
+                opacity: 0;
+                transform: translateY(6px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div id="loader">
+        <div class="loader-mark">
+            <svg class="loader-hex" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <polygon points="32,4 55,18 55,46 32,60 9,46 9,18" stroke="#3b82f6" stroke-width="1.5" />
+                <polygon points="32,14 46,22 46,42 32,50 18,42 18,22" stroke="#2c2c35" stroke-width="1" />
+            </svg>
+            <div class="loader-dot"></div>
+        </div>
+        <div class="loader-text">StudioSpend</div>
+    </div>
+    <div id="root"></div>
+    <script type="module" src="/src/index.tsx"></script>
+</body>
+
+</html>
